@@ -1,0 +1,46 @@
+﻿== api-01 (api)
+  OK        1 time zone
+  OK        2 package versions
+  OK        3 forbidden packages
+  OK        4 services running
+  DIFFERENT 5 sshd authentication: MaxAuthTries 6 (baseline 3)
+  DIFFERENT 6 sshd session: X11Forwarding yes (baseline no)
+  OK        7 sysctl
+  DIFFERENT 8 accounts: sanjib (UID 1104, groups adm,sudo) not in baseline
+  OK        9 role packages
+  OK        10 service account and crontab
+  OK        11 app.env values
+  DIFFERENT 12 app.env extra keys: SEARCH_CACHE_TTL_S not in baseline: needs decision
+  OK        13 nginx timeout
+  OK        14 systemd unit
+
+== api-02 (api)
+  OK        1 time zone
+  OK        2 package versions
+  OK        3 forbidden packages
+  OK        4 services running
+  OK        5 sshd authentication
+  OK        6 sshd session
+  OK        7 sysctl
+  DIFFERENT 8 accounts: sanjib (UID 1104, groups adm,sudo) not in baseline
+  OK        9 role packages
+  DIFFERENT 10 service account and crontab: crontab entry: kathavan: */15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1; crontab entry: kathavan: 30 2 * * * /opt/feed-sync/bin/prune --days 30
+  DIFFERENT 11 app.env values: UPSTREAM_TIMEOUT_S 30 (expected 10)
+  OK        12 app.env extra keys
+  DIFFERENT 13 nginx timeout: proxy_read_timeout 30s (baseline 10s); UPSTREAM_TIMEOUT_S 30 (baseline 10)
+  OK        14 systemd unit
+
+== web-01 (web)
+  OK        1 time zone
+  OK        2 package versions
+  OK        3 forbidden packages
+  OK        4 services running
+  OK        5 sshd authentication
+  OK        6 sshd session
+  DIFFERENT 7 sysctl: net.ipv4.tcp_syncookies 0 (baseline 1)
+  OK        8 accounts
+  OK        9 role packages
+  OK        10 service account and crontab
+  OK        13 web TLS (approved 2026-11-12)
+
+Totals: {'OK': 30, 'DIFFERENT': 9}
